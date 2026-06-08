@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "BioSync",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 96,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_mq7",
+      "top": -19.2,
+      "left": -57.6,
+      "attrs": {
+        "label": "MQ-7 (CO)",
+        "value": "0.05"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_mq135",
+      "top": 86.4,
+      "left": -57.6,
+      "attrs": {
+        "label": "MQ-135 (Air)",
+        "value": "0.15"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_ph",
+      "top": 192,
+      "left": -57.6,
+      "attrs": {
+        "label": "pH Sensor",
+        "value": "0.51"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["pot_mq7:SIG", "esp:D34", "green", ["v28.8", "h86", "v-28.8"]],
+    ["pot_mq7:VCC", "esp:3V3", "red", ["v0", "h115.2", "v211.2"]],
+    ["pot_mq7:GND", "esp:GND.2", "black", ["v0"]],
+    ["pot_mq135:SIG", "esp:D35", "blue", ["v28.8", "h86", "v-52.8"]],
+    ["pot_mq135:VCC", "esp:3V3", "red", ["v0", "h115.2", "v124.8"]],
+    ["pot_mq135:GND", "esp:GND.2", "black", ["v0"]],
+    ["pot_ph:SIG", "esp:D32", "yellow", ["v28.8", "h86", "v-76.8"]],
+    ["pot_ph:VCC", "esp:3V3", "red", ["v0", "h115.2", "v19.2"]],
+    ["pot_ph:GND", "esp:GND.2", "black", ["v0"]]
+  ],
+  "dependencies": {}
+}

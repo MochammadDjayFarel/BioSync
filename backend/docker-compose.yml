@@ -1,0 +1,44 @@
+# docker-compose.yml - Konfigurasi infrastruktur lokal BioSync
+# Menjalankan PostgreSQL dan Mosquitto MQTT broker via Docker
+
+version: "3.8"
+
+services:
+  # Database PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: biosync_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: biosync_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - biosync_postgres_data:/var/lib/postgresql/data
+      # Jalankan SQL init saat pertama kali container dibuat
+      - ../backend/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MQTT Broker Mosquitto
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: biosync_mosquitto
+    ports:
+      - "1883:1883"   # Port MQTT standar
+      - "9001:9001"   # Port WebSocket (opsional)
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - biosync_mosquitto_data:/mosquitto/data
+      - biosync_mosquitto_log:/mosquitto/log
+    restart: unless-stopped
+
+volumes:
+  biosync_postgres_data:
+  biosync_mosquitto_data:
+  biosync_mosquitto_log:
